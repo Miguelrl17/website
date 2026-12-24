@@ -1,42 +1,69 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&family=IBM+Plex+Mono&display=swap");
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; background: #0c0d0f; }
+.site { color: #a6a8ad; font: 15px/1.65 Inter, system-ui, sans-serif; }
+.site a { color: inherit; text-decoration: none; }
+.site a:hover { color: #fff; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+.top { position: sticky; top: 0; z-index: 10; background: rgb(12 13 15 / .85); backdrop-filter: blur(12px); border-bottom: 1px solid #202226; }
+.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: .9rem; }
+.top nav, .links { display: flex; gap: 1.5rem; }
+
+.site h1, .site h2, .site h3, .facts strong { color: #eee; }
+.site h1, .facts strong { font-family: Newsreader, Georgia, serif; font-weight: 400; }
+.hero { padding-block: 5rem 2rem; }
+.hero img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.site h1 { font-size: clamp(2.8rem, 9vw, 4.5rem); line-height: 1.1; margin: 1rem 0; }
+.facts { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; }
+.facts li { border: 1px solid #25272c; border-radius: 10px; padding: 1rem; font-size: .85rem; }
+.facts strong { display: block; font-size: 1.6rem; }
+
+.site section + section { padding-top: 3.5rem; }
+.site h2 { font-size: 1.1rem; border-bottom: 1px solid #25272c; padding-bottom: .6rem; }
+.row { padding-block: 1.4rem; border-bottom: 1px solid #1b1d20; }
+.row.dated { display: grid; grid-template-columns: 160px 1fr; gap: 1.25rem; }
+.row p { margin: .25rem 0 0; }
+.site h3 { margin: 0; font-size: 1rem; }
+.sub { color: #d0d1d4; }
+.meta { font-size: .8rem; color: #80838a; }
+main { padding-bottom: 4rem; }
+
+@media (max-width: 600px) {
+  .row.dated { grid-template-columns: 1fr; gap: .25rem; }
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
+/* Ops-console theme */
+body { background: #000; }
+.site { min-height: 100vh; font-family: Barlow, system-ui, sans-serif; color: #b4b4ac;
+  background: linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 48px 48px, #000; }
+.wrap { max-width: 920px; }
+.top { background: #000; border-bottom: 1px solid #e8e8df; }
+.top a, .links a, .site h2, .meta, .facts li { font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.site h1, .site h3, .facts strong { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; color: #e8e8df; }
+.site h1 { font-size: clamp(3.6rem, 14vw, 8.5rem); line-height: .88; letter-spacing: -.01em; }
+.hero img { border-radius: 0; border: 1px solid #e8e8df; }
+.hero > p { max-width: 60ch; }
+.facts { gap: 0; border: 1px solid #55554f; }
+.facts li { border: 0; border-radius: 0; outline: 1px solid #55554f; }
+.facts strong { font-size: 2.2rem; letter-spacing: 0; }
+.links { gap: .75rem; }
+.links a { border: 1px solid #e8e8df; padding: .6rem 1.2rem; }
+.site .links a:hover { background: #e8e8df; color: #000; }
+.site h2 { background: #e8e8df; color: #000; border: 0; padding: .45rem .75rem; margin: 0; }
+.row { background: #000; border: 1px solid #33332f; border-top: 0; padding: 1.4rem 1rem; }
+.row:hover { background: #0f0f0d; box-shadow: inset 3px 0 #e8e8df; }
+.site h3 { font-size: 1.5rem; line-height: 1.1; }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
+/* Chip mark and circuit board */
+.site h2 { display: flex; align-items: center; gap: .6rem; }
+.chip { width: 20px; height: 20px; }
+.hero { position: relative; }
+.board { position: absolute; top: 3rem; right: 0; width: 300px; pointer-events: none; }
+.signal { stroke: #e8e8df; stroke-width: 2; stroke-dasharray: 8 100; animation: signal 4s linear infinite; }
+.cursor { animation: blink 1.1s steps(1) infinite; }
+@keyframes signal { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 860px) { .board { position: static; display: block; width: min(100%, 260px); margin: 0 auto 1.5rem; } .hero { padding-top: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .signal, .cursor { animation: none; } .signal { display: none; } }
