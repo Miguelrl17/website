@@ -5,9 +5,9 @@ const photo = `${import.meta.env.BASE_URL}miguel-ruiz-licea.png`;
 const experience = [
   {
     role: "Software Engineer",
-    company: "Google · Google Cloud Technical Infrastructure · Cambridge, MA",
+    company: "Google Cloud · Technical Infrastructure",
     dateRange: "Sep 2026 – Present",
-    tags: ["C++", "Go", "Linux", "Security", "Networking"],
+    tags: [],
     points: [],
   },
   {
@@ -61,6 +61,7 @@ const experience = [
 const projects = [
   {
     title: "Atlas: Hardware-Aware Performance Modeling & Scheduling",
+    date: "Sep 2026",
     tags: ["C++20", "CUDA", "Go", "gRPC", "ONNX Runtime", "Python"],
     points: [
       "Built a C++20/CUDA inference runtime with dynamic batching and per-stage tracing.",
@@ -115,30 +116,6 @@ const projects = [
       "Vector Space Models",
     ],
   },
-];
-
-const skills = [
-  [
-    "GPU & Inference",
-    "CUDA, ONNX Runtime, NVML, roofline & performance modeling, dynamic batching",
-  ],
-  [
-    "Languages & Frameworks",
-    "Python, Go, C, C++, Java, JavaScript, TypeScript, React.js, Next.js, FastAPI, Pydantic",
-  ],
-  [
-    "Cloud & Infrastructure",
-    "AWS, Azure, Docker, Bazel, Jenkins CI/CD, Redis, Prometheus, Grafana",
-  ],
-  [
-    "Data & Machine Learning",
-    "TensorFlow, Keras, PyTorch, TimesFM, Chronos, XGBoost, scikit-learn",
-  ],
-  ["Databases", "PostgreSQL, MySQL, ChromaDB, Supabase, Firebase"],
-  [
-    "Embedded & Testing",
-    "ESP32, Arduino, MQTT, GTest, GMock, Pytest, SonarQube",
-  ],
 ];
 
 function Chip() {
@@ -252,7 +229,6 @@ export default function App() {
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
             <a href="#press">Press</a>
-            <a href="#skills">Skills</a>
           </nav>
         </div>
       </header>
@@ -330,29 +306,24 @@ export default function App() {
             Press
           </h2>
           <article className="row">
-            <h3>
+            <h3>“Too junior for the future”</h3>
+            <p className="meta">Business Insider · Dec 19, 2026</p>
+            <p>
+              One of seven class of 2026 computer science grads Business Insider
+              followed through the AI-era job hunt. My chapter runs from 80+
+              applications at UC Irvine to engineering at Google.
+            </p>
+            <p>“You can’t be a nerd and not work out.”</p>
+            <p className="links">
               <a
                 href="https://www.businessinsider.com/computer-science-graduates-job-market-ai-era-2026-12"
                 target="_blank"
                 rel="noreferrer"
               >
-                Featured in Business Insider ↗
+                Read the article ↗
               </a>
-            </h3>
+            </p>
           </article>
-        </section>
-
-        <section id="skills">
-          <h2>
-            <Chip />
-            Skills
-          </h2>
-          {skills.map(([name, list]) => (
-            <article className="row dated" key={name}>
-              <p className="meta">{name}</p>
-              <p>{list}</p>
-            </article>
-          ))}
         </section>
 
         <section id="education">
